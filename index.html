@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gospel of John — 52-Week Memorization Tracker</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif) & Inter (Crisp UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            card: '#FFFFFF',
+            hairline: '#E6E1D8',
+            ink: '#1E242B',
+            slateMuted: '#5F6872',
+            sage: {
+              DEFAULT: '#2D6A4F',
+              light: '#E9F2EE',
+              mid: '#74A58E',
+              dark: '#1F4B37',
+            },
+            amberWarm: {
+              DEFAULT: '#B58338',
+              light: '#FBF4E7',
+              border: '#EAD8B7',
+              dark: '#8C6223',
+            },
+            terracotta: {
+              DEFAULT: '#B84A39',
+              light: '#FBECE9',
+              border: '#ECC6BF',
+              dark: '#8E3527',
+            },
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(30, 36, 43, 0.04)',
+            soft: '0 8px 30px rgba(30, 36, 43, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle base refinements */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF8F5;
+      color: #1E242B;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar for subtle stationery feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8D1C5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #BDB4A5;
+    }
+    /* Smooth highlight flash when jumping from Roadmap */
+    @keyframes flashHighlight {
+      0% { box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0); }
+    }
+    .jump-highlight {
+      animation: flashHighlight 1.6s ease-out;
+    }
+    /* Hide scrollbar on horizontal pill bars for mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-card/90 backdrop-blur border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-sage text-white flex items-center justify-center shrink-0 shadow-card">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink truncate">
+            The Gospel of John
+          </h1>
+          <p class="text-xs text-slateMuted truncate">
+            52-Week Memorization Plan <span id="headerMeta" class="hidden sm:inline">· ESV · 879 Verses</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="currentWeekBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amberWarm-light text-amberWarm-dark border border-amberWarm-border tabular-nums">
+          <!-- Populated when start date is set -->
+        </span>
+        <button id="openSettingsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink bg-paper hover:bg-hairline/50 border border-hairline transition-colors">
+          <svg class="w-4 h-4 text-slateMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+    <!-- Top Summary Dashboard -->
+    <section id="dashboardSection" class="mb-7">
+      <div class="bg-card border border-hairline rounded-2xl p-5 sm:p-6 shadow-card">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+          <!-- Progress Ring + Headline -->
+          <div class="flex items-center gap-5 shrink-0">
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#EAE5DC" stroke-width="8" />
+                <circle id="dashboardRing" cx="50" cy="50" r="42" fill="none" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round"
+                        stroke-dasharray="263.89" stroke-dashoffset="263.89" class="transition-all duration-500 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="statPercent" class="text-lg sm:text-xl font-semibold text-ink tabular-nums leading-none">0%</span>
+                <span class="text-[10px] uppercase tracking-wider text-slateMuted mt-0.5">Done</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-sage">Overall Mastery</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink tabular-nums mt-0.5">
+                <span id="statVerses">0</span>
+                <span class="text-slateMuted text-lg sm:text-xl font-normal">/ <span id="statTotalVerses">879</span> verses</span>
+              </h2>
+              <p id="statTranslationNote" class="text-xs text-slateMuted mt-1">
+                44 active learning weeks + 8 review weeks
+              </p>
+            </div>
+          </div>
+
+          <!-- Divider on desktop -->
+          <div class="hidden lg:block w-px h-16 bg-hairline"></div>
+
+          <!-- 3 Compact Stat Cards -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 flex-1">
+            <div class="bg-paper/80 border border-hairline/80 rounded-xl p-3 sm:p-4">
+              <p class="text-[11px] sm:text-xs text-slateMuted font-medium">Chapters</p>
+              <p class="text-lg sm:text-2xl font-semibold text-ink tabular-nums mt-1">
+                <span id="statChapters">0</span><span class="text-sm font-normal text-slateMuted"> / 21</span>
+              </p>
+            </div>
+            <div class="bg-paper/80 border border-hairline/80 rounded-xl p-3 sm:p-4">
+              <p class="text-[11px] sm:text-xs text-slateMuted font-medium">Weeks</p>
+              <p class="text-lg sm:text-2xl font-semibold text-ink tabular-nums mt-1">
+                <span id="statWeeks">0</span><span class="text-sm font-normal text-slateMuted"> / 52</span>
+              </p>
+            </div>
+            <div class="bg-paper/80 border border-hairline/80 rounded-xl p-3 sm:p-4">
+              <p class="text-[11px] sm:text-xs text-slateMuted font-medium">Recitation Bank</p>
+              <p class="text-lg sm:text-2xl font-semibold text-ink tabular-nums mt-1">
+                <span id="statMinutes">0.0</span><span class="text-xs sm:text-sm font-normal text-slateMuted"> / 89.8m</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linear Progress Bar -->
+        <div class="mt-5 pt-4 border-t border-hairline/70">
+          <div class="w-full h-2 bg-hairline/60 rounded-full overflow-hidden">
+            <div id="dashboardBar" class="h-full bg-sage rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="mb-6 border-b border-hairline overflow-x-auto no-scrollbar" aria-label="Main views">
+      <div class="flex items-center gap-1 sm:gap-2 min-w-max">
+        <button data-tab="checklist" class="tab-btn px-3.5 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Checklist <span class="hidden sm:inline">(21 Chapters)</span></span>
+        </button>
+        <button data-tab="review" class="tab-btn px-3.5 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Today's Review Queue</span>
+          <span id="reviewQueueCountBadge" class="hidden px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-sage-light text-sage tabular-nums">0</span>
+        </button>
+        <button data-tab="roadmap" class="tab-btn px-3.5 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          <span>52-Week Roadmap</span>
+        </button>
+        <button data-tab="cues" class="tab-btn px-3.5 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+          </svg>
+          <span>First-Letter Cue Tool</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <!-- Filter & Controls Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="phaseFilters">
+          <button data-phase="all" class="phase-pill px-3 py-1.5 rounded-full text-xs font-medium border transition-colors shrink-0">All Phases</button>
+          <button data-phase="1" class="phase-pill px-3 py-1.5 rounded-full text-xs font-medium border transition-colors shrink-0">Phase 1 (Ch 1–5)</button>
+          <button data-phase="2" class="phase-pill px-3 py-1.5 rounded-full text-xs font-medium border transition-colors shrink-0">Phase 2 (Ch 6–10)</button>
+          <button data-phase="3" class="phase-pill px-3 py-1.5 rounded-full text-xs font-medium border transition-colors shrink-0">Phase 3 (Ch 11–17)</button>
+          <button data-phase="4" class="phase-pill px-3 py-1.5 rounded-full text-xs font-medium border transition-colors shrink-0">Phase 4 (Ch 18–21)</button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <select id="statusFilter" aria-label="Filter by status" class="text-xs font-medium bg-card border border-hairline rounded-lg px-3 py-1.5 text-ink focus:outline-none focus:ring-2 focus:ring-sage/30">
+            <option value="all">Status: All</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="completed">Completed</option>
+            <option value="demoted">Demoted / Needs Review</option>
+          </select>
+          <button id="toggleExpandAllBtn" type="button" class="text-xs font-medium bg-card hover:bg-hairline/40 border border-hairline rounded-lg px-3 py-1.5 text-slateMuted hover:text-ink transition-colors">
+            Expand All
+          </button>
+        </div>
+      </div>
+
+      <!-- Checklist Container -->
+      <div id="checklistContainer" class="space-y-8"></div>
+    </section>
+
+    <!-- TAB 2: TODAY'S REVIEW QUEUE -->
+    <section id="tab-review" class="tab-panel hidden">
+      <div id="reviewQueueContainer"></div>
+    </section>
+
+    <!-- TAB 3: 52-WEEK ROADMAP -->
+    <section id="tab-roadmap" class="tab-panel hidden">
+      <div class="bg-card border border-hairline rounded-2xl p-5 sm:p-6 shadow-card mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-medium text-ink">52-Week Visual Roadmap</h2>
+            <p class="text-sm text-slateMuted mt-0.5">Click any week tile to jump directly to that chapter or review milestone.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slateMuted">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sage"></span> Completed</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sage-light border border-sage-mid"></span> In Progress</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amberWarm-light border border-amberWarm-border"></span> Review Week</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-paper border border-hairline"></span> Upcoming</span>
+          </div>
+        </div>
+      </div>
+      <div id="roadmapContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 4: FIRST-LETTER CUE TOOL -->
+    <section id="tab-cues" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Input Panel -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 sm:p-6 shadow-card flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-serif text-xl font-medium text-ink">Passage Input</h2>
+              <p class="text-xs text-slateMuted">Paste verses from your locked translation.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="loadSampleCueBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-sage-light text-sage hover:bg-sage/20 transition-colors">
+                Sample: John 1:1–5 (KJV)
+              </button>
+              <button id="clearCueBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-paper border border-hairline text-slateMuted hover:text-ink transition-colors">
+                Clear
+              </button>
+            </div>
+          </div>
+          <textarea id="cueInput" rows="12" placeholder="Paste Scripture text here (e.g., 1 In the beginning was the Word, and the Word was with God, and the Word was God.)..." class="w-full flex-1 bg-paper border border-hairline rounded-xl p-4 text-sm leading-relaxed text-ink placeholder:text-slateMuted/60 focus:outline-none focus:ring-2 focus:ring-sage/30 resize-y font-sans"></textarea>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 sm:p-6 shadow-card flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-serif text-xl font-medium text-ink">Active-Recall Cues</h2>
+              <p class="text-xs text-slateMuted">Click any individual cued word to peek or hide it.</p>
+            </div>
+            <button id="copyCueBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-sage text-white hover:bg-sage-dark transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+              </svg>
+              <span>Copy Cues</span>
+            </button>
+          </div>
+
+          <!-- Cue Mode Controls -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-3">
+            <button data-cue-mode="first1" class="cue-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors">1st Letter</button>
+            <button data-cue-mode="first2" class="cue-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors">First 2 Letters</button>
+            <button data-cue-mode="everyOther" class="cue-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors">Every Other Blank</button>
+            <button id="peekOriginalBtn" type="button" class="ml-auto px-2.5 py-1 rounded-lg text-xs font-medium border border-amberWarm-border bg-amberWarm-light text-amberWarm-dark hover:bg-amberWarm/20 transition-colors">
+              Peek Original
+            </button>
+          </div>
+
+          <!-- Interactive Output Box -->
+          <div id="cueOutput" class="w-full flex-1 min-h-[260px] bg-paper border border-hairline rounded-xl p-4 text-base leading-loose font-serif text-ink overflow-y-auto whitespace-pre-wrap">
+            <span class="text-sm font-sans text-slateMuted/70 italic">Your first-letter cues will appear here as you type or paste...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-hairline/80 mt-10 py-5 text-center text-xs text-slateMuted">
+    <div class="max-w-6xl mx-auto px-4">
+      All progress is stored locally in your browser. Use <span class="font-medium text-ink">Settings → Export JSON</span> anytime for a backup.
+    </div>
+  </footer>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
+    <div class="bg-card border border-hairline rounded-2xl shadow-soft max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+        <h3 class="font-serif text-xl font-medium text-ink">Plan Settings</h3>
+        <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-lg text-slateMuted hover:text-ink hover:bg-paper transition-colors" aria-label="Close settings">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Translation -->
+        <div>
+          <label for="settingTranslation" class="block text-sm font-medium text-ink mb-1.5">Locked Translation</label>
+          <select id="settingTranslation" class="w-full bg-paper border border-hairline rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/30">
+            <option value="ESV">ESV — English Standard Version</option>
+            <option value="NIV">NIV — New International Version</option>
+            <option value="CSB">CSB — Christian Standard Bible</option>
+            <option value="NKJV">NKJV — New King James Version</option>
+            <option value="KJV">KJV — King James Version</option>
+            <option value="NASB">NASB — New American Standard Bible</option>
+            <option value="NLT">NLT — New Living Translation</option>
+            <option value="Other">Other Translation</option>
+          </select>
+          <p class="text-xs text-slateMuted mt-1">Stick to one translation to avoid wording interference during recall.</p>
+        </div>
+
+        <!-- Footnoted Verses Toggle -->
+        <div class="flex items-start justify-between gap-4 p-3.5 rounded-xl bg-paper border border-hairline">
+          <div>
+            <p class="text-sm font-medium text-ink">Exclude footnoted verses</p>
+            <p class="text-xs text-slateMuted mt-0.5">Excludes John 5:4 &amp; John 7:53–8:11 (13 verses), lowering total from 879 to 866.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+            <input type="checkbox" id="settingExcludeFootnotes" class="sr-only peer" />
+            <div class="w-10 h-6 bg-hairline rounded-full peer peer-checked:bg-sage transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+          </label>
+        </div>
+
+        <!-- Start Date -->
+        <div>
+          <label for="settingStartDate" class="block text-sm font-medium text-ink mb-1.5">Plan Start Date (Optional)</label>
+          <div class="flex items-center gap-2">
+            <input type="date" id="settingStartDate" class="flex-1 bg-paper border border-hairline rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/30" />
+            <button id="clearStartDateBtn" type="button" class="px-3 py-2 text-xs font-medium text-slateMuted hover:text-ink bg-paper border border-hairline rounded-lg transition-colors">Clear</button>
+          </div>
+          <p class="text-xs text-slateMuted mt-1">Calculates calendar dates for all 52 weeks and highlights your current week.</p>
+        </div>
+
+        <!-- Backup & Restore -->
+        <div class="pt-4 border-t border-hairline">
+          <p class="text-sm font-medium text-ink mb-2.5">Data &amp; Backup</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-paper hover:bg-hairline/60 border border-hairline text-ink transition-colors">
+              <svg class="w-4 h-4 text-slateMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Export JSON
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-paper hover:bg-hairline/60 border border-hairline text-ink transition-colors cursor-pointer">
+              <svg class="w-4 h-4 text-slateMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              Import JSON
+              <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="openResetConfirmBtn" type="button" class="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-terracotta-light hover:bg-terracotta/20 border border-terracotta-border text-terracotta-dark transition-colors">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-paper border-t border-hairline flex justify-end">
+        <button id="doneSettingsBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-sage text-white hover:bg-sage-dark transition-colors">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
+    <div class="bg-card border border-hairline rounded-2xl shadow-soft max-w-sm w-full p-6">
+      <div class="w-10 h-10 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-xl font-medium text-ink">Reset all progress?</h3>
+      <p class="text-sm text-slateMuted mt-1.5">This clears every checked verse, review streak, timer record, and note. Consider exporting a JSON backup first.</p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-lg text-sm font-medium text-ink bg-paper hover:bg-hairline/60 border border-hairline transition-colors">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-lg text-sm font-medium text-white bg-terracotta hover:bg-terracotta-dark transition-colors">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECITATION TIMER & STALL COUNTER MODAL -->
+  <div id="timerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 backdrop-blur-xs p-4">
+    <div class="bg-card border border-hairline rounded-2xl shadow-soft max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-sage">Recitation Practice</p>
+          <h3 id="timerModalTitle" class="font-serif text-xl font-medium text-ink">John 1</h3>
+        </div>
+        <button id="closeTimerBtn" type="button" class="p-1.5 rounded-lg text-slateMuted hover:text-ink hover:bg-paper transition-colors" aria-label="Close timer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Stopwatch Display -->
+        <div class="text-center bg-paper border border-hairline rounded-2xl py-6 px-4">
+          <div id="timerDisplay" class="text-5xl font-semibold tracking-tight text-ink tabular-nums font-sans">00:00</div>
+          <p id="timerTargetLabel" class="text-xs text-slateMuted mt-2 tabular-nums">Target: ~5.0 min · Best: —</p>
+          <div class="flex items-center justify-center gap-2.5 mt-4">
+            <button id="timerStartPauseBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-sage text-white hover:bg-sage-dark transition-colors min-w-[110px]">
+              Start
+            </button>
+            <button id="timerResetBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-card border border-hairline text-slateMuted hover:text-ink transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Stall / Prompt Counter -->
+        <div class="bg-paper border border-hairline rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Stalls / Prompts</p>
+              <p class="text-xs text-slateMuted">Tap whenever you hesitate or peek.</p>
+            </div>
+            <span id="stallCountDisplay" class="text-2xl font-semibold tabular-nums text-ink">0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="stallMinusBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-semibold bg-card border border-hairline text-slateMuted hover:text-ink transition-colors" aria-label="Decrease stall count">
+              −1
+            </button>
+            <button id="stallPlusBtn" type="button" class="flex-1 py-3 rounded-xl text-sm font-semibold bg-card hover:bg-amberWarm-light border border-hairline hover:border-amberWarm-border text-ink transition-colors active:scale-[0.99]">
+              +1 Stall / Prompt
+            </button>
+          </div>
+        </div>
+
+        <!-- Demotion Warning Banner -->
+        <div id="demotionWarningBanner" class="hidden p-3.5 rounded-xl bg-terracotta-light border border-terracotta-border text-terracotta-dark text-xs leading-relaxed">
+          <strong class="font-semibold">Demotion Rule (&gt;3 prompts):</strong> Move this chapter back to <strong>Daily (3-Day Reset)</strong> to rebuild smooth recall before returning to rotation.
+        </div>
+
+        <!-- Peek Notes Drawer -->
+        <div>
+          <button id="toggleTimerNotesBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-paper border border-hairline text-xs font-medium text-slateMuted hover:text-ink transition-colors">
+            <span>Peek Scene Anchors &amp; Notes</span>
+            <svg id="timerNotesChevron" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div id="timerNotesDrawer" class="hidden mt-2 p-3.5 rounded-xl bg-paper/70 border border-hairline text-xs text-ink whitespace-pre-wrap leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- Save Footer -->
+      <div class="px-6 py-4 bg-paper border-t border-hairline flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
+        <button id="timerSaveDemoteBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-terracotta text-white hover:bg-terracotta-dark transition-colors">
+          Save &amp; Demote (3-Day)
+        </button>
+        <button id="timerSaveBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-sage text-white hover:bg-sage-dark transition-colors">
+          Finish &amp; Save Run
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. EXACT 52-WEEK PLAN DATA (21 Chapters, 879 Verses, 44 + 8 Weeks)
+     *************************************************************************/
+    const STORAGE_KEY = 'john_memorization_tracker_v1';
+
+    const TIERS = {
+      not_started: { label: 'Not Started', short: 'Not Started', pillClass: 'bg-paper text-slateMuted border-hairline' },
+      active:      { label: 'Active (Daily)', short: 'Active', pillClass: 'bg-sage-light text-sage-dark border-sage-mid/60' },
+      fresh:       { label: 'Fresh (10-Day)', short: 'Fresh 10d', pillClass: 'bg-amberWarm-light text-amberWarm-dark border-amberWarm-border' },
+      recent:      { label: 'Recent (Weekly)', short: 'Recent', pillClass: 'bg-sky-50 text-sky-800 border-sky-200' },
+      mastered:    { label: 'Mastered (Loop)', short: 'Mastered', pillClass: 'bg-sage text-white border-sage' },
+      demoted:     { label: 'Demoted (3-Day)', short: 'Demoted', pillClass: 'bg-terracotta-light text-terracotta-dark border-terracotta-border' }
+    };
+
+    const FOOTNOTED_VERSES = {
+      5: [4],
+      7: [53],
+      8: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    };
+
+    const PHASES = [
+      { id: 1, title: 'Phase 1: Early Ministry & Signs', weeksLabel: 'Weeks 1–12', totalVerses: 213 },
+      { id: 2, title: 'Phase 2: Escalating Debates', weeksLabel: 'Weeks 13–27', totalVerses: 266 },
+      { id: 3, title: 'Phase 3: Lazarus, Entry & Upper Room', weeksLabel: 'Weeks 28–42', totalVerses: 262 },
+      { id: 4, title: 'Phase 4: Passion, Resurrection & Mastery', weeksLabel: 'Weeks 43–52', totalVerses: 138 }
+    ];
+
+    // Ordered items per phase (chapters & review milestones interleaved in exact chronological order)
+    const PLAN_ITEMS = [
+      // PHASE 1
+      { type: 'chapter', id: 1, phase: 1, title: 'The Word & First Disciples', verses: 51, minutes: 5.0, weekLabel: 'Weeks 1–3', pace: '3–4/day',
+        splits: [ { week: 1, start: 1, end: 18 }, { week: 2, start: 19, end: 34 }, { week: 3, start: 35, end: 51 } ] },
+      { type: 'chapter', id: 2, phase: 1, title: 'Wedding at Cana & Temple Cleansing', verses: 25, minutes: 2.5, weekLabel: 'Week 4', pace: '5/day', note: '1-week sprint (short chapter)',
+        splits: [ { week: 4, start: 1, end: 25 } ] },
+      { type: 'chapter', id: 3, phase: 1, title: 'Nicodemus & the New Birth', verses: 36, minutes: 3.8, weekLabel: 'Weeks 5–6', pace: '3–4/day',
+        splits: [ { week: 5, start: 1, end: 21 }, { week: 6, start: 22, end: 36 } ] },
+      { type: 'chapter', id: 4, phase: 1, title: 'The Samaritan Woman & Official’s Son', verses: 54, minutes: 5.2, weekLabel: 'Weeks 7–9', pace: '3–4/day',
+        splits: [ { week: 7, start: 1, end: 18 }, { week: 8, start: 19, end: 38 }, { week: 9, start: 39, end: 54 } ] },
+      { type: 'chapter', id: 5, phase: 1, title: 'Healing at Bethesda & Son’s Authority', verses: 47, minutes: 4.7, weekLabel: 'Weeks 10–11', pace: '4–5/day',
+        splits: [ { week: 10, start: 1, end: 24, footnoteHint: 'v. 4' }, { week: 11, start: 25, end: 47 } ] },
+      { type: 'review', id: 'rev-12', phase: 1, weeks: [12], weekLabel: 'Week 12', title: 'Phase 1 Review Week',
+        tasks: ['Recite Ch 1–5 end-to-end aloud', 'Patch weak chapter transitions', 'Catch up on any missed verses'] },
+
+      // PHASE 2
+      { type: 'chapter', id: 6, phase: 2, title: 'Feeding the 5,000 & Bread of Life', verses: 71, minutes: 7.5, weekLabel: 'Weeks 13–15', pace: '4–5/day',
+        splits: [ { week: 13, start: 1, end: 24 }, { week: 14, start: 25, end: 47 }, { week: 15, start: 48, end: 71 } ] },
+      { type: 'chapter', id: 7, phase: 2, title: 'Feast of Booths & Living Water', verses: 53, minutes: 5.0, weekLabel: 'Weeks 16–18', pace: '3–4/day',
+        splits: [ { week: 16, start: 1, end: 18 }, { week: 17, start: 19, end: 36 }, { week: 18, start: 37, end: 53, footnoteHint: 'v. 53' } ] },
+      { type: 'review', id: 'rev-19', phase: 2, weeks: [19], weekLabel: 'Week 19', title: 'Review Week',
+        tasks: ['Lock down Ch 6–7 aloud', 'Complete one full pass over Ch 1–5', 'Re-drill any stalled transitions'] },
+      { type: 'chapter', id: 8, phase: 2, title: 'Light of the World & Abraham’s Offspring', verses: 59, minutes: 6.0, weekLabel: 'Weeks 20–22', pace: '4/day',
+        splits: [ { week: 20, start: 1, end: 20, footnoteHint: 'v. 1–11' }, { week: 21, start: 21, end: 38 }, { week: 22, start: 39, end: 59 } ] },
+      { type: 'chapter', id: 9, phase: 2, title: 'Healing the Man Born Blind', verses: 41, minutes: 4.2, weekLabel: 'Weeks 23–24', pace: '4/day',
+        splits: [ { week: 23, start: 1, end: 21 }, { week: 24, start: 22, end: 41 } ] },
+      { type: 'chapter', id: 10, phase: 2, title: 'The Good Shepherd', verses: 42, minutes: 4.0, weekLabel: 'Weeks 25–26', pace: '4/day',
+        splits: [ { week: 25, start: 1, end: 21 }, { week: 26, start: 22, end: 42 } ] },
+      { type: 'review', id: 'rev-27', phase: 2, weeks: [27], weekLabel: 'Week 27', title: 'Mid-Year Review Week',
+        tasks: ['Recite Ch 1–2 aloud', 'Recite Ch 3–4 aloud', 'Recite Ch 5–6 aloud', 'Recite Ch 7–8 aloud', 'Recite Ch 9–10 aloud'] },
+
+      // PHASE 3
+      { type: 'chapter', id: 11, phase: 3, title: 'The Raising of Lazarus', verses: 57, minutes: 5.5, weekLabel: 'Weeks 28–30', pace: '4/day',
+        splits: [ { week: 28, start: 1, end: 19 }, { week: 29, start: 20, end: 37 }, { week: 30, start: 38, end: 57 } ] },
+      { type: 'chapter', id: 12, phase: 3, title: 'Anointing at Bethany & Triumphal Entry', verses: 50, minutes: 5.0, weekLabel: 'Weeks 31–32', pace: '5/day',
+        splits: [ { week: 31, start: 1, end: 26 }, { week: 32, start: 27, end: 50 } ] },
+      { type: 'review', id: 'rev-33', phase: 3, weeks: [33], weekLabel: 'Week 33', title: 'Book of Signs Complete (Ch 1–12)',
+        tasks: ['Recite Ch 11–12 cleanly', 'Run Ch 1–12 over 3–4 sessions', 'Log trouble verses in Ch 6–12'] },
+      { type: 'chapter', id: 13, phase: 3, title: 'Washing the Disciples’ Feet', verses: 38, minutes: 4.0, weekLabel: 'Weeks 34–35', pace: '4/day',
+        splits: [ { week: 34, start: 1, end: 20 }, { week: 35, start: 21, end: 38 } ] },
+      { type: 'chapter', id: 14, phase: 3, title: 'The Way, the Truth, and the Life', verses: 31, minutes: 3.3, weekLabel: 'Weeks 36–37', pace: '3/day',
+        splits: [ { week: 36, start: 1, end: 14 }, { week: 37, start: 15, end: 31 } ] },
+      { type: 'chapter', id: 15, phase: 3, title: 'The True Vine', verses: 27, minutes: 2.8, weekLabel: 'Week 38', pace: '5–6/day', note: '1-week sprint (short chapter)',
+        splits: [ { week: 38, start: 1, end: 27 } ] },
+      { type: 'chapter', id: 16, phase: 3, title: 'The Work of the Holy Spirit', verses: 33, minutes: 3.5, weekLabel: 'Weeks 39–40', pace: '3–4/day',
+        splits: [ { week: 39, start: 1, end: 15 }, { week: 40, start: 16, end: 33 } ] },
+      { type: 'chapter', id: 17, phase: 3, title: 'The High Priestly Prayer', verses: 26, minutes: 2.8, weekLabel: 'Week 41', pace: '5/day', note: '1-week sprint (short chapter)',
+        splits: [ { week: 41, start: 1, end: 26 } ] },
+      { type: 'review', id: 'rev-42', phase: 3, weeks: [42], weekLabel: 'Week 42', title: 'Upper Room Discourse Review',
+        tasks: ['Recite Ch 13–17 straight through', 'Refresh Ch 1–12 across the week', 'Check repetitive phrases between Ch 14–16'] },
+
+      // PHASE 4
+      { type: 'chapter', id: 18, phase: 4, title: 'Arrest & Trial Before Pilate', verses: 40, minutes: 4.2, weekLabel: 'Weeks 43–44', pace: '4/day',
+        splits: [ { week: 43, start: 1, end: 18 }, { week: 44, start: 19, end: 40 } ] },
+      { type: 'chapter', id: 19, phase: 4, title: 'The Crucifixion & Burial', verses: 42, minutes: 4.5, weekLabel: 'Weeks 45–46', pace: '4/day',
+        splits: [ { week: 45, start: 1, end: 22 }, { week: 46, start: 23, end: 42 } ] },
+      { type: 'chapter', id: 20, phase: 4, title: 'The Resurrection Appearances', verses: 31, minutes: 3.3, weekLabel: 'Weeks 47–48', pace: '3/day',
+        splits: [ { week: 47, start: 1, end: 18 }, { week: 48, start: 19, end: 31 } ] },
+      { type: 'chapter', id: 21, phase: 4, title: 'Breakfast by the Sea & Restoration', verses: 25, minutes: 3.0, weekLabel: 'Week 49', pace: '5/day', note: '1-week sprint (short chapter)',
+        splits: [ { week: 49, start: 1, end: 25 } ] },
+      { type: 'review', id: 'rev-50', phase: 4, weeks: [50, 51, 52], weekLabel: 'Weeks 50–52', title: 'Final Polish & Full Recitation',
+        tasks: [
+          'Week 50: Patch trouble verses across all 21 chapters',
+          'Week 51: Recite in 7-chapter blocks (Ch 1–7, 8–14, 15–21)',
+          'Week 52: Complete 1 full end-to-end recitation (~90 min)'
+        ] }
+    ];
+
+    const CHAPTERS = PLAN_ITEMS.filter(i => i.type === 'chapter');
+    const REVIEWS = PLAN_ITEMS.filter(i => i.type === 'review');
+    const TOTAL_MINUTES = CHAPTERS.reduce((sum, c) => sum + c.minutes, 0); // 89.8
+
+    /*************************************************************************
+     * 2. STATE MANAGEMENT & PERSISTENCE
+     *************************************************************************/
+    function createDefaultState() {
+      const chapters = {};
+      CHAPTERS.forEach(c => {
+        chapters[c.id] = {
+          versesDone: [],     // array of verse numbers
+          tier: 'not_started',
+          prevTier: 'recent', // used when restoring from demoted
+          freshDays: 0,       // 0..10
+          demotedDays: 0,     // 0..3
+          notes: '',
+          reviewCount: 0,
+          lastReviewed: null, // ISO string
+          bestTimeSec: null   // integer seconds
+        };
+      });
+
+      const reviews = {};
+      REVIEWS.forEach(r => {
+        reviews[r.id] = {
+          tasksDone: r.tasks.map(() => false),
+          notes: ''
+        };
+      });
+
+      return {
+        version: 1,
+        settings: {
+          translation: 'ESV',
+          excludeFootnotes: false,
+          startDate: '',
+          loopPace: 1 // 1 or 2 chapters/day in Mastered calendar loop
+        },
+        chapters,
+        reviews
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const base = createDefaultState();
+        if (parsed.settings) Object.assign(base.settings, parsed.settings);
+        if (parsed.chapters) {
+          Object.keys(base.chapters).forEach(id => {
+            if (parsed.chapters[id]) {
+              base.chapters[id] = { ...base.chapters[id], ...parsed.chapters[id] };
+              if (!Array.isArray(base.chapters[id].versesDone)) base.chapters[id].versesDone = [];
+            }
+          });
+        }
+        if (parsed.reviews) {
+          Object.keys(base.reviews).forEach(id => {
+            if (parsed.reviews[id]) {
+              base.reviews[id] = { ...base.reviews[id], ...parsed.reviews[id] };
+            }
+          });
+        }
+        return base;
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    // Ephemeral UI state
+    let ui = {
+      activeTab: 'checklist',
+      phaseFilter: 'all',
+      statusFilter: 'all',
+      expandedChapters: new Set([1]), // Ch 1 open by default for welcoming UX
+      expandedReviews: new Set(),
+      showLoopSchedule: false,
+      showRhythmRef: false,
+      cueMode: 'first1',
+      cuePeekAll: false,
+      cueRevealedIndices: new Set()
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    /*************************************************************************
+     * 3. HELPER FUNCTIONS
+     *************************************************************************/
+    function isFootnoted(chId, v) {
+      return Boolean(FOOTNOTED_VERSES[chId] && FOOTNOTED_VERSES[chId].includes(v));
+    }
+
+    function getActiveVerseNumbers(ch) {
+      const list = [];
+      for (let v = 1; v <= ch.verses; v++) {
+        if (state.settings.excludeFootnotes && isFootnoted(ch.id, v)) continue;
+        list.push(v);
+      }
+      return list;
+    }
+
+    function getChapterProgress(ch) {
+      const active = getActiveVerseNumbers(ch);
+      const doneSet = new Set(state.chapters[ch.id].versesDone);
+      const doneCount = active.filter(v => doneSet.has(v)).length;
+      const total = active.length;
+      return {
+        done: doneCount,
+        total,
+        pct: total === 0 ? 0 : Math.round((doneCount / total) * 100),
+        isComplete: doneCount === total && total > 0
+      };
+    }
+
+    function getSplitProgress(ch, split) {
+      const active = [];
+      for (let v = split.start; v <= split.end; v++) {
+        if (state.settings.excludeFootnotes && isFootnoted(ch.id, v)) continue;
+        active.push(v);
+      }
+      const doneSet = new Set(state.chapters[ch.id].versesDone);
+      const doneCount = active.filter(v => doneSet.has(v)).length;
+      return {
+        done: doneCount,
+        total: active.length,
+        isComplete: doneCount === active.length && active.length > 0
+      };
+    }
+
+    function getReviewProgress(rev) {
+      const tasksDone = state.reviews[rev.id].tasksDone;
+      const doneCount = tasksDone.filter(Boolean).length;
+      return {
+        done: doneCount,
+        total: rev.tasks.length,
+        isComplete: doneCount === rev.tasks.length && rev.tasks.length > 0
+      };
+    }
+
+    function calculateStats() {
+      let totalVerses = 0;
+      let doneVerses = 0;
+      let doneChapters = 0;
+      let doneWeeks = 0;
+      let bankMinutes = 0;
+
+      CHAPTERS.forEach(ch => {
+        const p = getChapterProgress(ch);
+        totalVerses += p.total;
+        doneVerses += p.done;
+        if (p.isComplete) doneChapters++;
+        bankMinutes += (p.total > 0 ? (p.done / p.total) * ch.minutes : 0);
+
+        ch.splits.forEach(sp => {
+          if (getSplitProgress(ch, sp).isComplete) doneWeeks++;
+        });
+      });
+
+      REVIEWS.forEach(rev => {
+        const rp = getReviewProgress(rev);
+        if (rev.weeks.length === 1) {
+          if (rp.isComplete) doneWeeks += 1;
+        } else {
+          // Weeks 50–52: 1 completed week per checked task (3 tasks = 3 weeks)
+          doneWeeks += Math.min(rp.done, rev.weeks.length);
+        }
+      });
+
+      const pct = totalVerses === 0 ? 0 : Math.round((doneVerses / totalVerses) * 100);
+      return { totalVerses, doneVerses, doneChapters, doneWeeks, bankMinutes, pct };
+    }
+
+    function formatWeekDateRange(weekStartNum, weekEndNum = weekStartNum) {
+      if (!state.settings.startDate) return '';
+      const base = new Date(state.settings.startDate + 'T00:00:00');
+      if (isNaN(base.getTime())) return '';
+      const start = new Date(base);
+      start.setDate(base.getDate() + (weekStartNum - 1) * 7);
+      const end = new Date(base);
+      end.setDate(base.getDate() + (weekEndNum * 7) - 1);
+      const fmt = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      return `${fmt(start)} – ${fmt(end)}`;
+    }
+
+    function getCurrentPlanWeek() {
+      if (!state.settings.startDate) return null;
+      const base = new Date(state.settings.startDate + 'T00:00:00');
+      if (isNaN(base.getTime())) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.floor((today - base) / 86400000);
+      const wk = Math.floor(diffDays / 7) + 1;
+      if (wk < 1) return 1;
+      if (wk > 52) return 52;
+      return wk;
+    }
+
+    function formatTimeSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function isReviewedToday(isoStr) {
+      if (!isoStr) return false;
+      const d = new Date(isoStr);
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() &&
+             d.getMonth() === now.getMonth() &&
+             d.getDate() === now.getDate();
+    }
+
+    function daysAgoText(isoStr) {
+      if (!isoStr) return 'Never reviewed';
+      if (isReviewedToday(isoStr)) return 'Reviewed today';
+      const d = new Date(isoStr);
+      const now = new Date();
+      const dMid = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const nMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.floor((nMid - dMid) / 86400000);
+      if (diff === 1) return 'Yesterday';
+      return `${diff} days ago`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, tone = 'sage') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = tone === 'amber'
+        ? 'bg-amberWarm-dark text-white'
+        : tone === 'terracotta'
+        ? 'bg-terracotta-dark text-white'
+        : 'bg-ink text-white';
+      el.className = `${colors} pointer-events-auto px-4 py-2.5 rounded-xl shadow-soft text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2`;
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function getTodayLoopChapterIds() {
+      const day = new Date().getDate(); // 1..31
+      const pace = state.settings.loopPace || 1;
+      const first = ((day - 1) % 21) + 1;
+      if (pace === 2) {
+        const second = (first % 21) + 1;
+        return [first, second];
+      }
+      return [first];
+    }
+
+    function getDueQueueCount() {
+      const loopIds = getTodayLoopChapterIds();
+      let count = 0;
+      CHAPTERS.forEach(ch => {
+        const cs = state.chapters[ch.id];
+        if (isReviewedToday(cs.lastReviewed)) return;
+        if (cs.tier === 'demoted' || cs.tier === 'active' || cs.tier === 'fresh') {
+          count++;
+        } else if (cs.tier === 'recent') {
+          if (!cs.lastReviewed) count++;
+          else {
+            const diff = Math.floor((Date.now() - new Date(cs.lastReviewed).getTime()) / 86400000);
+            if (diff >= 2) count++;
+          }
+        } else if (cs.tier === 'mastered' && loopIds.includes(ch.id)) {
+          count++;
+        }
+      });
+      return count;
+    }
+
+    /*************************************************************************
+     * 4. RENDERING: DASHBOARD & HEADER
+     *************************************************************************/
+    function renderDashboard() {
+      const stats = calculateStats();
+      document.getElementById('statVerses').textContent = stats.doneVerses;
+      document.getElementById('statTotalVerses').textContent = stats.totalVerses;
+      document.getElementById('statPercent').textContent = `${stats.pct}%`;
+      document.getElementById('statChapters').textContent = stats.doneChapters;
+      document.getElementById('statWeeks').textContent = stats.doneWeeks;
+      document.getElementById('statMinutes').textContent = stats.bankMinutes.toFixed(1);
+
+      const circumference = 2 * Math.PI * 42; // 263.89
+      const offset = circumference - (stats.pct / 100) * circumference;
+      document.getElementById('dashboardRing').style.strokeDashoffset = offset;
+      document.getElementById('dashboardBar').style.width = `${stats.pct}%`;
+
+      // Header meta
+      const exclNote = state.settings.excludeFootnotes ? ' (excl. footnotes)' : '';
+      document.getElementById('headerMeta').textContent = `· ${state.settings.translation} · ${stats.totalVerses} Verses${exclNote}`;
+
+      // Current week badge
+      const curWk = getCurrentPlanWeek();
+      const badge = document.getElementById('currentWeekBadge');
+      if (curWk) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        badge.textContent = `Target: Week ${curWk} of 52`;
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+      }
+
+      // Review queue count badge
+      const qCount = getDueQueueCount();
+      const qBadge = document.getElementById('reviewQueueCountBadge');
+      if (qCount > 0) {
+        qBadge.textContent = qCount;
+        qBadge.classList.remove('hidden');
+      } else {
+        qBadge.classList.add('hidden');
+      }
+    }
+
+    /*************************************************************************
+     * 5. RENDERING: TAB 1 — CHECKLIST (21 CHAPTERS)
+     *************************************************************************/
+    function renderChecklist() {
+      // Update phase filter pills styling
+      document.querySelectorAll('.phase-pill').forEach(btn => {
+        const active = btn.dataset.phase === String(ui.phaseFilter);
+        btn.className = `phase-pill px-3 py-1.5 rounded-full text-xs font-medium border transition-colors shrink-0 ${
+          active
+            ? 'bg-ink text-white border-ink'
+            : 'bg-card text-slateMuted border-hairline hover:text-ink hover:border-ink/30'
+        }`;
+      });
+
+      const allExpanded = CHAPTERS.every(c => ui.expandedChapters.has(c.id));
+      document.getElementById('toggleExpandAllBtn').textContent = allExpanded ? 'Collapse All' : 'Expand All';
+
+      const container = document.getElementById('checklistContainer');
+      const curWk = getCurrentPlanWeek();
+      let html = '';
+
+      const phasesToShow = ui.phaseFilter === 'all'
+        ? PHASES
+        : PHASES.filter(p => p.id === Number(ui.phaseFilter));
+
+      let totalVisibleItems = 0;
+
+      phasesToShow.forEach(phase => {
+        const phaseItems = PLAN_ITEMS.filter(i => i.phase === phase.id);
+        const phaseChapters = phaseItems.filter(i => i.type === 'chapter');
+
+        // Phase verse totals
+        let pDone = 0, pTotal = 0;
+        phaseChapters.forEach(c => {
+          const cp = getChapterProgress(c);
+          pDone += cp.done;
+          pTotal += cp.total;
+        });
+        const pPct = pTotal === 0 ? 0 : Math.round((pDone / pTotal) * 100);
+
+        // Apply status filter
+        const filteredItems = phaseItems.filter(item => {
+          if (ui.statusFilter === 'all') return true;
+          if (item.type === 'chapter') {
+            const cp = getChapterProgress(item);
+            const tier = state.chapters[item.id].tier;
+            if (ui.statusFilter === 'completed') return cp.isComplete;
+            if (ui.statusFilter === 'incomplete') return !cp.isComplete;
+            if (ui.statusFilter === 'demoted') return tier === 'demoted';
+          } else {
+            const rp = getReviewProgress(item);
+            if (ui.statusFilter === 'completed') return rp.isComplete;
+            if (ui.statusFilter === 'incomplete') return !rp.isComplete;
+            if (ui.statusFilter === 'demoted') return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        totalVisibleItems += filteredItems.length;
+
+        html += `
+          <div class="space-y-3">
+            <!-- Phase Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-hairline">
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-medium text-ink">${phase.title}</h2>
+                <p class="text-xs text-slateMuted mt-0.5">${phase.weeksLabel} · ${pTotal} Verses</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-medium text-slateMuted tabular-nums">${pDone} / ${pTotal} v (${pPct}%)</span>
+                <div class="w-24 h-1.5 bg-hairline rounded-full overflow-hidden">
+                  <div class="h-full bg-sage rounded-full transition-all duration-300" style="width: ${pPct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Items -->
+            <div class="space-y-3">
+              ${filteredItems.map(item => item.type === 'chapter' ? renderChapterCard(item, curWk) : renderReviewCard(item, curWk)).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (totalVisibleItems === 0) {
+        html = `
+          <div class="bg-card border border-hairline rounded-2xl p-10 text-center">
+            <p class="font-serif text-lg text-ink">No chapters match this filter.</p>
+            <p class="text-xs text-slateMuted mt-1">Try switching the phase or status filter above.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderChapterCard(ch, curWk) {
+      const cs = state.chapters[ch.id];
+      const prog = getChapterProgress(ch);
+      const isExpanded = ui.expandedChapters.has(ch.id);
+      const tierInfo = TIERS[cs.tier] || TIERS.not_started;
+      const isDemoted = cs.tier === 'demoted';
+      const firstWk = ch.splits[0].week;
+      const lastWk = ch.splits[ch.splits.length - 1].week;
+      const isCurrentWeek = curWk && curWk >= firstWk && curWk <= lastWk;
+      const dateRange = formatWeekDateRange(firstWk, lastWk);
+
+      const borderClass = isDemoted
+        ? 'border-terracotta-border ring-1 ring-terracotta/15'
+        : isCurrentWeek
+        ? 'border-sage ring-1 ring-sage/20'
+        : 'border-hairline';
+
+      // Mini split indicators for collapsed view
+      const miniSplits = ch.splits.map(sp => {
+        const spProg = getSplitProgress(ch, sp);
+        const cls = spProg.isComplete
+          ? 'bg-sage text-white border-sage'
+          : spProg.done > 0
+          ? 'bg-sage-light text-sage-dark border-sage-mid'
+          : 'bg-paper text-slateMuted border-hairline';
+        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium border tabular-nums ${cls}" title="Week ${sp.week}: v.${sp.start}–${sp.end}">W${sp.week}</span>`;
+      }).join('');
+
+      let expandedHtml = '';
+      if (isExpanded) {
+        // Weekly Split rows
+        const splitRows = ch.splits.map((sp, idx) => {
+          const spProg = getSplitProgress(ch, sp);
+          const spDate = formatWeekDateRange(sp.week, sp.week);
+          const footnoteBadge = sp.footnoteHint
+            ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-paper border border-hairline text-slateMuted">footnote ${sp.footnoteHint}</span>`
+            : '';
+          return `
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-paper/70 hover:bg-paper border border-hairline/80 cursor-pointer transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <input type="checkbox" data-action="toggle-split" data-ch="${ch.id}" data-split="${idx}" ${spProg.isComplete ? 'checked' : ''}
+                       class="w-4 h-4 rounded accent-sage cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-ink tabular-nums">Week ${sp.week}: John ${ch.id}:${sp.start}–${sp.end}</span>
+                    ${footnoteBadge}
+                    ${curWk === sp.week ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sage-light text-sage">Current</span>' : ''}
+                  </div>
+                  ${spDate ? `<p class="text-[11px] text-slateMuted mt-0.5">${spDate}</p>` : ''}
+                </div>
+              </div>
+              <span class="text-xs font-medium text-slateMuted tabular-nums shrink-0">${spProg.done} / ${spProg.total} v</span>
+            </label>
+          `;
+        }).join('');
+
+        // Verse-by-Verse Pill Grid
+        const doneSet = new Set(cs.versesDone);
+        let versePills = '';
+        for (let v = 1; v <= ch.verses; v++) {
+          const fn = isFootnoted(ch.id, v);
+          if (fn && state.settings.excludeFootnotes) {
+            versePills += `<span class="h-7 min-w-[2rem] px-1.5 rounded-md text-[11px] tabular-nums inline-flex items-center justify-center bg-paper/50 text-slateMuted/40 border border-dashed border-hairline line-through select-none" title="Excluded footnoted verse">v${v}</span>`;
+          } else {
+            const isDone = doneSet.has(v);
+            const cls = isDone
+              ? 'bg-sage text-white border-sage hover:bg-sage-dark'
+              : 'bg-card text-ink border-hairline hover:border-sage hover:text-sage';
+            versePills += `<button type="button" data-action="toggle-verse" data-ch="${ch.id}" data-verse="${v}" class="h-7 min-w-[2rem] px-1.5 rounded-md text-[11px] font-medium tabular-nums inline-flex items-center justify-center border transition-colors ${cls}">${v}</button>`;
+          }
+        }
+
+        // Fresh 10-day streak tracker
+        let streakHtml = '';
+        if (cs.tier === 'fresh') {
+          const pips = Array.from({ length: 10 }, (_, i) => {
+            const filled = i < cs.freshDays;
+            return `<button type="button" data-action="set-fresh-day" data-ch="${ch.id}" data-day="${i + 1}"
+                      class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] font-semibold tabular-nums border transition-colors ${
+                        filled ? 'bg-amberWarm text-white border-amberWarm' : 'bg-card text-slateMuted border-amberWarm-border hover:border-amberWarm'
+                      }">${i + 1}</button>`;
+          }).join('');
+          streakHtml = `
+            <div class="p-3.5 rounded-xl bg-amberWarm-light/70 border border-amberWarm-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold text-amberWarm-dark">Fresh Lock-In Streak (${cs.freshDays} / 10 days)</p>
+                <div class="flex flex-wrap gap-1.5 mt-2">${pips}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${cs.freshDays < 10
+                  ? `<button type="button" data-action="inc-fresh" data-ch="${ch.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amberWarm text-white hover:bg-amberWarm-dark transition-colors">+ Log Day</button>`
+                  : `<button type="button" data-action="promote-fresh" data-ch="${ch.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sage text-white hover:bg-sage-dark transition-colors">Promote to Recent →</button>`
+                }
+              </div>
+            </div>
+          `;
+        } else if (cs.tier === 'demoted') {
+          const pips = Array.from({ length: 3 }, (_, i) => {
+            const filled = i < cs.demotedDays;
+            return `<button type="button" data-action="set-demoted-day" data-ch="${ch.id}" data-day="${i + 1}"
+                      class="w-7 h-7 rounded-full text-xs font-semibold tabular-nums border transition-colors ${
+                        filled ? 'bg-terracotta text-white border-terracotta' : 'bg-card text-slateMuted border-terracotta-border hover:border-terracotta'
+                      }">${i + 1}</button>`;
+          }).join('');
+          streakHtml = `
+            <div class="p-3.5 rounded-xl bg-terracotta-light/80 border border-terracotta-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold text-terracotta-dark">3-Day Daily Reset (${cs.demotedDays} / 3 clean days)</p>
+                <div class="flex flex-wrap gap-1.5 mt-2">${pips}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${cs.demotedDays < 3
+                  ? `<button type="button" data-action="inc-demoted" data-ch="${ch.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-terracotta text-white hover:bg-terracotta-dark transition-colors">+ Log Clean Day</button>`
+                  : `<button type="button" data-action="restore-demoted" data-ch="${ch.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sage text-white hover:bg-sage-dark transition-colors">Restore Tier →</button>`
+                }
+              </div>
+            </div>
+          `;
+        }
+
+        const bestLabel = cs.bestTimeSec ? `Best: ${formatTimeSec(cs.bestTimeSec)}` : 'No timed runs yet';
+
+        expandedHtml = `
+          <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-hairline/70 space-y-4 bg-card">
+            ${streakHtml}
+
+            <!-- Weekly Splits -->
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted mb-2">Weekly Splits</p>
+              <div class="space-y-1.5">${splitRows}</div>
+            </div>
+
+            <!-- Verse-by-Verse Grid -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Verse-by-Verse Checklist</p>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] text-slateMuted">Mark up to v.</span>
+                  <input type="number" min="0" max="${ch.verses}" placeholder="${prog.done}" data-mark-upto-input="${ch.id}"
+                         class="w-14 px-2 py-0.5 text-xs bg-paper border border-hairline rounded-md text-ink tabular-nums focus:outline-none focus:ring-1 focus:ring-sage" />
+                  <button type="button" data-action="mark-upto" data-ch="${ch.id}" class="px-2 py-0.5 text-[11px] font-medium bg-paper hover:bg-hairline/60 border border-hairline rounded-md text-ink transition-colors">Apply</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${versePills}</div>
+            </div>
+
+            <!-- Practice Action + Notes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slateMuted mb-1.5">Scene Anchors &amp; Personal Notes</label>
+                <textarea rows="2" data-action="edit-ch-note" data-ch="${ch.id}" placeholder="Outline paragraph shifts, tricky transitions, or repetitive phrases..."
+                          class="w-full bg-paper border border-hairline rounded-xl p-2.5 text-xs text-ink placeholder:text-slateMuted/60 focus:outline-none focus:ring-2 focus:ring-sage/30 resize-y">${escapeHtml(cs.notes)}</textarea>
+              </div>
+              <div class="flex flex-col justify-between bg-paper/70 border border-hairline rounded-xl p-3">
+                <div class="text-[11px] text-slateMuted space-y-0.5 mb-2.5 tabular-nums">
+                  <p><span class="font-medium text-ink">Recitations:</span> ${cs.reviewCount}</p>
+                  <p><span class="font-medium text-ink">Last:</span> ${daysAgoText(cs.lastReviewed)}</p>
+                  <p><span class="font-medium text-ink">${bestLabel}</span></p>
+                </div>
+                <button type="button" data-action="open-timer" data-ch="${ch.id}"
+                        class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-sage text-white hover:bg-sage-dark transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Start Recitation Practice
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="card-ch-${ch.id}" class="bg-card border ${borderClass} rounded-2xl shadow-card overflow-hidden transition-all">
+          <!-- Card Header Row -->
+          <div class="p-4 sm:p-5 flex items-start gap-3 sm:gap-4">
+            <!-- Master Completion Checkbox -->
+            <input type="checkbox" data-action="toggle-chapter" data-ch="${ch.id}" ${prog.isComplete ? 'checked' : ''}
+                   aria-label="Mark John ${ch.id} complete"
+                   class="mt-1.5 w-5 h-5 rounded accent-sage cursor-pointer shrink-0" />
+
+            <!-- Clickable Main Info -->
+            <div class="flex-1 min-w-0 cursor-pointer" data-action="toggle-expand-ch" data-ch="${ch.id}">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <h3 class="font-serif text-lg sm:text-xl font-medium text-ink ${prog.isComplete ? 'text-sage-dark' : ''}">
+                  John ${ch.id} <span class="text-slateMuted font-normal text-base">— ${ch.title}</span>
+                </h3>
+                ${ch.note ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amberWarm-light text-amberWarm-dark border border-amberWarm-border">1-wk sprint</span>` : ''}
+                ${isCurrentWeek ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-light text-sage">Current Week</span>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slateMuted mt-1 tabular-nums">
+                <span class="font-medium text-ink/80">${ch.weekLabel}${dateRange ? ` (${dateRange})` : ''}</span>
+                <span>·</span>
+                <span>${prog.done} / ${prog.total} v</span>
+                <span>·</span>
+                <span>~${ch.minutes.toFixed(1)} min</span>
+                <span>·</span>
+                <span>Pace: ${ch.pace}</span>
+              </div>
+
+              <!-- Slim progress bar + mini split pills when collapsed -->
+              <div class="mt-2.5 flex items-center gap-3">
+                <div class="flex-1 h-1.5 bg-hairline/70 rounded-full overflow-hidden">
+                  <div class="h-full ${isDemoted ? 'bg-terracotta' : 'bg-sage'} rounded-full transition-all duration-300" style="width: ${prog.pct}%"></div>
+                </div>
+                ${!isExpanded ? `<div class="hidden sm:flex items-center gap-1 shrink-0">${miniSplits}</div>` : ''}
+              </div>
+            </div>
+
+            <!-- Right Controls: Tier Dropdown & Chevron -->
+            <div class="flex items-center gap-2 shrink-0">
+              <select data-action="change-tier" data-ch="${ch.id}" aria-label="Review tier for John ${ch.id}"
+                      class="text-[11px] sm:text-xs font-medium rounded-full px-2.5 py-1 border cursor-pointer focus:outline-none ${tierInfo.pillClass}">
+                ${Object.entries(TIERS).map(([key, info]) => `<option value="${key}" ${cs.tier === key ? 'selected' : ''} class="bg-card text-ink">${info.label}</option>`).join('')}
+              </select>
+              <button type="button" data-action="toggle-expand-ch" data-ch="${ch.id}" aria-label="Toggle chapter details"
+                      class="p-1.5 rounded-lg text-slateMuted hover:text-ink hover:bg-paper transition-colors">
+                <svg class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          ${expandedHtml}
+        </article>
+      `;
+    }
+
+    function renderReviewCard(rev, curWk) {
+      const rs = state.reviews[rev.id];
+      const prog = getReviewProgress(rev);
+      const isExpanded = ui.expandedReviews.has(rev.id);
+      const isCurrent = curWk && rev.weeks.includes(curWk);
+      const dateRange = formatWeekDateRange(rev.weeks[0], rev.weeks[rev.weeks.length - 1]);
+
+      const taskRows = rev.tasks.map((t, idx) => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-amberWarm-light/80 cursor-pointer transition-colors">
+          <input type="checkbox" data-action="toggle-rev-task" data-rev="${rev.id}" data-task="${idx}" ${rs.tasksDone[idx] ? 'checked' : ''}
+                 class="mt-0.5 w-4 h-4 rounded accent-amber-700 cursor-pointer shrink-0" />
+          <span class="text-xs sm:text-sm ${rs.tasksDone[idx] ? 'line-through text-slateMuted' : 'text-ink'}">${t}</span>
+        </label>
+      `).join('');
+
+      return `
+        <article id="card-${rev.id}" class="bg-amberWarm-light/55 border ${isCurrent ? 'border-amberWarm ring-1 ring-amberWarm/30' : 'border-amberWarm-border'} rounded-2xl overflow-hidden shadow-card">
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer" data-action="toggle-expand-rev" data-rev="${rev.id}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg ${prog.isComplete ? 'bg-sage text-white' : 'bg-amberWarm/15 text-amberWarm-dark'} flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-amberWarm-dark">${rev.weekLabel}</span>
+                  ${dateRange ? `<span class="text-[11px] text-slateMuted">(${dateRange})</span>` : ''}
+                  ${isCurrent ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amberWarm text-white">Current</span>' : ''}
+                </div>
+                <h3 class="font-serif text-lg font-medium text-ink truncate">${rev.title}</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-xs font-medium text-amberWarm-dark tabular-nums">${prog.done} / ${prog.total} tasks</span>
+              <svg class="w-4 h-4 text-amberWarm-dark transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+
+          ${isExpanded ? `
+            <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-amberWarm-border/60 space-y-3">
+              <div class="space-y-1">${taskRows}</div>
+              <div>
+                <textarea rows="2" data-action="edit-rev-note" data-rev="${rev.id}" placeholder="Review week notes (weak transitions, trouble verses)..."
+                          class="w-full bg-card border border-amberWarm-border rounded-xl p-2.5 text-xs text-ink placeholder:text-slateMuted/60 focus:outline-none focus:ring-2 focus:ring-amberWarm/30 resize-y">${escapeHtml(rs.notes)}</textarea>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    /*************************************************************************
+     * 6. RENDERING: TAB 2 — TODAY'S REVIEW QUEUE
+     *************************************************************************/
+    function renderReviewQueue() {
+      const container = document.getElementById('reviewQueueContainer');
+      const now = new Date();
+      const todayLabel = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      const dayOfMonth = now.getDate();
+      const loopIds = getTodayLoopChapterIds();
+
+      const demoted = CHAPTERS.filter(c => state.chapters[c.id].tier === 'demoted');
+      const active = CHAPTERS.filter(c => state.chapters[c.id].tier === 'active');
+      const fresh = CHAPTERS.filter(c => state.chapters[c.id].tier === 'fresh');
+      const recent = CHAPTERS.filter(c => state.chapters[c.id].tier === 'recent');
+      const masteredAll = CHAPTERS.filter(c => state.chapters[c.id].tier === 'mastered');
+      const masteredToday = masteredAll.filter(c => loopIds.includes(c.id));
+
+      const hasAnyInSystem = demoted.length + active.length + fresh.length + recent.length + masteredAll.length > 0;
+
+      let html = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-sage">Spaced-Repetition Rotation</p>
+            <h2 class="font-serif text-2xl font-medium text-ink mt-0.5">${todayLabel}</h2>
+          </div>
+          <button type="button" id="toggleRhythmRefBtn" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-card border border-hairline text-slateMuted hover:text-ink transition-colors">
+            <span>Weekly Rhythm &amp; Demotion Rule</span>
+            <svg class="w-3.5 h-3.5 transition-transform ${ui.showRhythmRef ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+      `;
+
+      if (ui.showRhythmRef) {
+        html += `
+          <div class="bg-card border border-hairline rounded-2xl p-5 mb-6 shadow-card grid grid-cols-1 md:grid-cols-2 gap-5 text-xs leading-relaxed text-slateMuted">
+            <div>
+              <h4 class="font-semibold text-ink mb-1.5">Weekly Rhythm (5 + 2 Model)</h4>
+              <ul class="space-y-1">
+                <li><strong class="text-ink">Mon–Fri:</strong> Learn 3–6 new verses aloud + run spaced-repetition review.</li>
+                <li><strong class="text-ink">Saturday:</strong> Recite the entire week's section together smoothly (15–20 min).</li>
+                <li><strong class="text-ink">Sunday:</strong> Zero new verses; recite current chapter + older rotation (or catch up).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-semibold text-terracotta-dark mb-1.5">Demotion Rule</h4>
+              <p>If you stall or need a prompt <strong>more than 3 times</strong> during a chapter recitation, move it back to <strong>Demoted (Daily)</strong> for <strong>3 consecutive clean days</strong> before restoring its tier.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!hasAnyInSystem) {
+        html += `
+          <div class="bg-card border border-hairline rounded-2xl p-10 text-center shadow-card">
+            <div class="w-12 h-12 rounded-full bg-sage-light text-sage flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink">Your review queue is clear</h3>
+            <p class="text-sm text-slateMuted max-w-md mx-auto mt-1.5">
+              Start by setting a chapter to <strong>Active (Daily)</strong> in your Checklist, or launch Week 1 right now.
+            </p>
+            <button type="button" id="startWeek1Btn" class="mt-5 px-5 py-2.5 rounded-xl text-sm font-medium bg-sage text-white hover:bg-sage-dark transition-colors">
+              Start Week 1 (Set John 1 to Active)
+            </button>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      const renderQueueGroup = (title, subtitle, items, accentClass, extraHeader = '') => {
+        if (items.length === 0 && !extraHeader) return '';
+        return `
+          <div class="bg-card border border-hairline rounded-2xl p-5 shadow-card mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-hairline/70">
+              <div>
+                <h3 class="text-sm font-semibold ${accentClass}">${title}</h3>
+                <p class="text-xs text-slateMuted">${subtitle}</p>
+              </div>
+              ${extraHeader}
+            </div>
+            ${items.length === 0
+              ? `<p class="text-xs text-slateMuted italic py-2">No chapters scheduled in this tier today.</p>`
+              : `<div class="space-y-2.5">${items.map(ch => renderQueueRow(ch)).join('')}</div>`
+            }
+          </div>
+        `;
+      };
+
+      html += renderQueueGroup(
+        '1. Demoted — 3-Day Reset (Highest Priority)',
+        'Recite daily until you complete 3 clean runs (≤3 stalls).',
+        demoted,
+        'text-terracotta-dark'
+      );
+
+      html += renderQueueGroup(
+        '2. Active — Daily Learning',
+        'Recite from verse 1 up to today’s new verse.',
+        active,
+        'text-sage-dark'
+      );
+
+      html += renderQueueGroup(
+        '3. Fresh — 10-Day Lock-In',
+        'Recently completed chapters recited daily for 10 days.',
+        fresh,
+        'text-amberWarm-dark'
+      );
+
+      html += renderQueueGroup(
+        '4. Recent — Weekly Rotation',
+        'Aim to recite each chapter roughly every 2–3 days.',
+        recent,
+        'text-sky-800'
+      );
+
+      const paceControls = `
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-lg border border-hairline bg-paper p-0.5 text-[11px] font-medium">
+            <button type="button" data-action="set-loop-pace" data-pace="1" class="px-2 py-1 rounded-md transition-colors ${state.settings.loopPace === 1 ? 'bg-card text-ink shadow-xs' : 'text-slateMuted'}">1 ch/day</button>
+            <button type="button" data-action="set-loop-pace" data-pace="2" class="px-2 py-1 rounded-md transition-colors ${state.settings.loopPace === 2 ? 'bg-card text-ink shadow-xs' : 'text-slateMuted'}">2 ch/day</button>
+          </div>
+          <button type="button" id="toggleLoopScheduleBtn" class="text-xs font-medium text-sage hover:underline">
+            ${ui.showLoopSchedule ? 'Hide 21-day loop' : 'View 21-day loop'}
+          </button>
+        </div>
+      `;
+
+      html += renderQueueGroup(
+        `5. Mastered — Calendar Loop (Day ${dayOfMonth} → Ch ${loopIds.join(' & ')})`,
+        `Total mastered: ${masteredAll.length} / 21 chapters.`,
+        masteredToday,
+        'text-sage-dark',
+        paceControls
+      );
+
+      if (ui.showLoopSchedule) {
+        const pills = Array.from({ length: 21 }, (_, i) => {
+          const chId = i + 1;
+          const isMastered = state.chapters[chId].tier === 'mastered';
+          const isToday = loopIds.includes(chId);
+          return `
+            <div class="p-2 rounded-lg border text-center text-xs tabular-nums ${
+              isToday ? 'bg-sage text-white border-sage font-semibold'
+              : isMastered ? 'bg-sage-light text-sage-dark border-sage-mid'
+              : 'bg-paper text-slateMuted border-hairline'
+            }">
+              <div class="text-[10px] opacity-80">Day ${chId}</div>
+              <div>Ch ${chId}</div>
+            </div>
+          `;
+        }).join('');
+        html += `
+          <div class="bg-card border border-hairline rounded-2xl p-5 shadow-card mb-5">
+            <p class="text-xs font-semibold text-ink mb-2">21-Day Calendar Loop Schedule</p>
+            <div class="grid grid-cols-7 gap-2">${pills}</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderQueueRow(ch) {
+      const cs = state.chapters[ch.id];
+      const reviewed = isReviewedToday(cs.lastReviewed);
+      const streakBadge = cs.tier === 'fresh'
+        ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amberWarm-light text-amberWarm-dark border border-amberWarm-border tabular-nums">${cs.freshDays}/10 days</span>`
+        : cs.tier === 'demoted'
+        ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-terracotta-light text-terracotta-dark border border-terracotta-border tabular-nums">${cs.demotedDays}/3 days</span>`
+        : '';
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border ${reviewed ? 'bg-sage-light/35 border-sage-mid/40' : 'bg-paper/70 border-hairline'}">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-base font-medium text-ink">John ${ch.id} — ${ch.title}</span>
+              ${streakBadge}
+              ${reviewed ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage text-white">Done Today ✓</span>' : ''}
+            </div>
+            <p class="text-xs text-slateMuted mt-0.5 tabular-nums">
+              ~${ch.minutes.toFixed(1)} min · ${daysAgoText(cs.lastReviewed)} · ${cs.reviewCount} total runs
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-action="mark-reviewed" data-ch="${ch.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                      reviewed
+                        ? 'bg-card text-sage border-sage-mid hover:bg-sage-light'
+                        : 'bg-card text-ink border-hairline hover:border-sage hover:text-sage'
+                    }">
+              ${reviewed ? '+ Log Again' : 'Mark Reviewed'}
+            </button>
+            <button type="button" data-action="open-timer" data-ch="${ch.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sage text-white hover:bg-sage-dark transition-colors">
+              Time &amp; Test
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 7. RENDERING: TAB 3 — 52-WEEK ROADMAP
+     *************************************************************************/
+    function renderRoadmap() {
+      const container = document.getElementById('roadmapContainer');
+      const curWk = getCurrentPlanWeek();
+      let html = '';
+
+      PHASES.forEach(phase => {
+        const items = PLAN_ITEMS.filter(i => i.phase === phase.id);
+        let tiles = '';
+
+        items.forEach(item => {
+          if (item.type === 'chapter') {
+            item.splits.forEach(sp => {
+              const p = getSplitProgress(item, sp);
+              const isCur = curWk === sp.week;
+              const style = p.isComplete
+                ? 'bg-sage text-white border-sage'
+                : p.done > 0
+                ? 'bg-sage-light text-sage-dark border-sage-mid'
+                : 'bg-paper text-ink border-hairline hover:border-sage/60';
+              tiles += `
+                <button type="button" data-action="jump-to" data-target-type="chapter" data-target-id="${item.id}"
+                        class="p-3 rounded-xl border text-left transition-all hover:-translate-y-0.5 ${style} ${isCur ? 'ring-2 ring-ink ring-offset-2 ring-offset-card' : ''}">
+                  <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider opacity-80 tabular-nums">
+                    <span>Wk ${sp.week}</span>
+                    <span>${p.done}/${p.total}v</span>
+                  </div>
+                  <div class="font-serif text-sm font-medium mt-1">John ${item.id}</div>
+                  <div class="text-[11px] opacity-85 tabular-nums">v. ${sp.start}–${sp.end}</div>
+                </button>
+              `;
+            });
+          } else {
+            const rs = state.reviews[item.id];
+            const rp = getReviewProgress(item);
+            item.weeks.forEach((wk, idx) => {
+              const isCur = curWk === wk;
+              const isDone = item.weeks.length === 1 ? rp.isComplete : Boolean(rs.tasksDone[idx]);
+              const style = isDone
+                ? 'bg-sage text-white border-sage'
+                : 'bg-amberWarm-light text-amberWarm-dark border-amberWarm-border hover:border-amberWarm';
+              tiles += `
+                <button type="button" data-action="jump-to" data-target-type="review" data-target-id="${item.id}"
+                        class="p-3 rounded-xl border text-left transition-all hover:-translate-y-0.5 ${style} ${isCur ? 'ring-2 ring-ink ring-offset-2 ring-offset-card' : ''}">
+                  <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider opacity-85 tabular-nums">
+                    <span>Wk ${wk}</span>
+                    <span>★</span>
+                  </div>
+                  <div class="font-serif text-sm font-medium mt-1">Review</div>
+                  <div class="text-[11px] opacity-85 truncate">${wk === 27 ? 'Mid-Year' : wk >= 50 ? 'Final Polish' : 'Milestone'}</div>
+                </button>
+              `;
+            });
+          }
+        });
+
+        html += `
+          <div class="bg-card border border-hairline rounded-2xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-serif text-lg font-medium text-ink">${phase.title}</h3>
+              <span class="text-xs text-slateMuted">${phase.weeksLabel}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+              ${tiles}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /*************************************************************************
+     * 8. FIRST-LETTER CUE TOOL
+     *************************************************************************/
+    const SAMPLE_JOHN_1 = `1 In the beginning was the Word, and the Word was with God, and the Word was God.
+2 The same was in the beginning with God.
+3 All things were made by him; and without him was not any thing made that was made.
+4 In him was life; and the life was the light of men.
+5 And the light shineth in darkness; and the darkness comprehended it not.`;
+
+    function transformWord(word, mode, wordIdx) {
+      // Preserve pure numbers (verse numbers)
+      if (/^\d+[:\d]*$/.test(word)) return { display: word, isCued: false };
+      // Match leading punctuation, core letters/apostrophes, trailing punctuation
+      const match = word.match(/^([^A-Za-zÀ-ÿ]*)([A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)*)([^A-Za-zÀ-ÿ]*)$/);
+      if (!match) return { display: word, isCued: false };
+      const [, lead, core, trail] = match;
+
+      if (mode === 'first1') {
+        return { display: `${lead}${core.charAt(0)}${trail}`, isCued: core.length > 1, lead, core, trail };
+      } else if (mode === 'first2') {
+        const slice = core.slice(0, 2);
+        return { display: `${lead}${slice}${trail}`, isCued: core.length > 2, lead, core, trail };
+      } else if (mode === 'everyOther') {
+        if (wordIdx % 2 === 1) {
+          return { display: `${lead}_____${trail}`, isCued: true, lead, core, trail };
+        }
+        return { display: word, isCued: false };
+      }
+      return { display: word, isCued: false };
+    }
+
+    function renderCueTool() {
+      document.querySelectorAll('.cue-mode-btn').forEach(btn => {
+        const active = btn.dataset.cueMode === ui.cueMode;
+        btn.className = `cue-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-ink text-white border-ink'
+            : 'bg-paper text-slateMuted border-hairline hover:text-ink'
+        }`;
+      });
+
+      const peekBtn = document.getElementById('peekOriginalBtn');
+      peekBtn.textContent = ui.cuePeekAll ? 'Hide Original' : 'Peek Original';
+
+      const text = document.getElementById('cueInput').value;
+      const out = document.getElementById('cueOutput');
+      if (!text.trim()) {
+        out.innerHTML = `<span class="text-sm font-sans text-slateMuted/70 italic">Your first-letter cues will appear here as you type or paste...</span>`;
+        return;
+      }
+
+      if (ui.cuePeekAll) {
+        out.innerHTML = escapeHtml(text);
+        return;
+      }
+
+      // Tokenize preserving whitespace and line breaks
+      const tokens = text.split(/(\s+)/);
+      let wordCounter = 0;
+      const html = tokens.map((tok, idx) => {
+        if (!tok || /^\s+$/.test(tok)) return escapeHtml(tok);
+        const res = transformWord(tok, ui.cueMode, wordCounter++);
+        if (!res.isCued) return escapeHtml(res.display);
+        const revealed = ui.cueRevealedIndices.has(idx);
+        const shown = revealed ? tok : res.display;
+        return `<span data-cue-idx="${idx}" class="cursor-pointer rounded px-0.5 transition-colors ${
+          revealed ? 'bg-amberWarm-light text-amberWarm-dark font-medium' : 'hover:bg-sage-light hover:text-sage-dark'
+        }" title="Click to peek/hide">${escapeHtml(shown)}</span>`;
+      }).join('');
+
+      out.innerHTML = html;
+    }
+
+    function getPlainCueText() {
+      const text = document.getElementById('cueInput').value;
+      if (!text.trim()) return '';
+      const tokens = text.split(/(\s+)/);
+      let wordCounter = 0;
+      return tokens.map(tok => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        return transformWord(tok, ui.cueMode, wordCounter++).display;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 9. RECITATION TIMER & STALL COUNTER MODAL
+     *************************************************************************/
+    let timerState = {
+      chId: null,
+      running: false,
+      elapsedSec: 0,
+      stalls: 0,
+      intervalId: null,
+      notesOpen: false
+    };
+
+    function openTimerModal(chId) {
+      const ch = CHAPTERS.find(c => c.id === chId);
+      const cs = state.chapters[chId];
+      if (!ch) return;
+
+      stopTimerInterval();
+      timerState = { chId, running: false, elapsedSec: 0, stalls: 0, intervalId: null, notesOpen: false };
+
+      document.getElementById('timerModalTitle').textContent = `John ${ch.id} — ${ch.title}`;
+      const bestStr = cs.bestTimeSec ? formatTimeSec(cs.bestTimeSec) : '—';
+      document.getElementById('timerTargetLabel').textContent = `Target: ~${ch.minutes.toFixed(1)} min · Best: ${bestStr}`;
+      document.getElementById('timerNotesDrawer').textContent = cs.notes.trim() || 'No scene-anchor notes saved for this chapter yet.';
+      document.getElementById('timerNotesDrawer').classList.add('hidden');
+      document.getElementById('timerNotesChevron').classList.remove('rotate-180');
+
+      updateTimerUI();
+      const modal = document.getElementById('timerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTimerModal() {
+      stopTimerInterval();
+      const modal = document.getElementById('timerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function stopTimerInterval() {
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+      timerState.running = false;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').textContent = formatTimeSec(timerState.elapsedSec);
+      document.getElementById('timerStartPauseBtn').textContent = timerState.running ? 'Pause' : (timerState.elapsedSec > 0 ? 'Resume' : 'Start');
+      document.getElementById('stallCountDisplay').textContent = timerState.stalls;
+
+      const overLimit = timerState.stalls > 3;
+      document.getElementById('demotionWarningBanner').classList.toggle('hidden', !overLimit);
+      document.getElementById('timerSaveDemoteBtn').classList.toggle('hidden', !overLimit);
+      document.getElementById('timerSaveBtn').textContent = overLimit ? 'Save Without Demoting' : 'Finish & Save Run';
+      document.getElementById('stallCountDisplay').className = `text-2xl font-semibold tabular-nums ${overLimit ? 'text-terracotta' : 'text-ink'}`;
+    }
+
+    function saveTimerRun(demote) {
+      const chId = timerState.chId;
+      if (!chId) return;
+      const cs = state.chapters[chId];
+
+      cs.lastReviewed = new Date().toISOString();
+      cs.reviewCount = (cs.reviewCount || 0) + 1;
+
+      if (timerState.elapsedSec > 5 && (!cs.bestTimeSec || timerState.elapsedSec < cs.bestTimeSec)) {
+        cs.bestTimeSec = timerState.elapsedSec;
+      }
+
+      if (demote) {
+        if (cs.tier !== 'demoted') cs.prevTier = cs.tier === 'not_started' ? 'active' : cs.tier;
+        cs.tier = 'demoted';
+        cs.demotedDays = 0;
+        showToast(`John ${chId} logged & moved to 3-Day Reset.`, 'terracotta');
+      } else if (timerState.stalls <= 3) {
+        if (cs.tier === 'fresh' && cs.freshDays < 10) cs.freshDays++;
+        if (cs.tier === 'demoted' && cs.demotedDays < 3) cs.demotedDays++;
+        showToast(`John ${chId} recitation saved (${timerState.stalls} stalls).`);
+      } else {
+        showToast(`John ${chId} recitation saved (${timerState.stalls} stalls).`, 'amber');
+      }
+
+      saveState();
+      closeTimerModal();
+      renderAll();
+    }
+
+    /*************************************************************************
+     * 10. MASTER RENDER & TAB SWITCHING
+     *************************************************************************/
+    function switchTab(tabName) {
+      ui.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `tab-btn px-3.5 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 ${
+          active
+            ? 'border-sage text-sage-dark'
+            : 'border-transparent text-slateMuted hover:text-ink hover:border-hairline'
+        }`;
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      if (tabName === 'checklist') renderChecklist();
+      if (tabName === 'review') renderReviewQueue();
+      if (tabName === 'roadmap') renderRoadmap();
+      if (tabName === 'cues') renderCueTool();
+    }
+
+    function renderAll() {
+      renderDashboard();
+      if (ui.activeTab === 'checklist') renderChecklist();
+      if (ui.activeTab === 'review') renderReviewQueue();
+      if (ui.activeTab === 'roadmap') renderRoadmap();
+    }
+
+    /*************************************************************************
+     * 11. EVENT LISTENERS
+     *************************************************************************/
+    // Tab navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Phase filters
+    document.querySelectorAll('.phase-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.phaseFilter = btn.dataset.phase;
+        renderChecklist();
+      });
+    });
+
+    // Status filter
+    document.getElementById('statusFilter').addEventListener('change', e => {
+      ui.statusFilter = e.target.value;
+      renderChecklist();
+    });
+
+    // Expand / Collapse all
+    document.getElementById('toggleExpandAllBtn').addEventListener('click', () => {
+      const allExpanded = CHAPTERS.every(c => ui.expandedChapters.has(c.id));
+      if (allExpanded) {
+        ui.expandedChapters.clear();
+        ui.expandedReviews.clear();
+      } else {
+        CHAPTERS.forEach(c => ui.expandedChapters.add(c.id));
+        REVIEWS.forEach(r => ui.expandedReviews.add(r.id));
+      }
+      renderChecklist();
+    });
+
+    // Delegated click & change events on <main>
+    document.querySelector('main').addEventListener('click', e => {
+      // Cue word click to peek
+      const cueSpan = e.target.closest('[data-cue-idx]');
+      if (cueSpan) {
+        const idx = Number(cueSpan.dataset.cueIdx);
+        if (ui.cueRevealedIndices.has(idx)) ui.cueRevealedIndices.delete(idx);
+        else ui.cueRevealedIndices.add(idx);
+        renderCueTool();
+        return;
+      }
+
+      // Start Week 1 empty state button
+      if (e.target.closest('#startWeek1Btn')) {
+        state.chapters[1].tier = 'active';
+        saveState();
+        showToast('John 1 set to Active (Daily). Happy memorizing!');
+        renderAll();
+        return;
+      }
+
+      if (e.target.closest('#toggleRhythmRefBtn')) {
+        ui.showRhythmRef = !ui.showRhythmRef;
+        renderReviewQueue();
+        return;
+      }
+
+      if (e.target.closest('#toggleLoopScheduleBtn')) {
+        ui.showLoopSchedule = !ui.showLoopSchedule;
+        renderReviewQueue();
+        return;
+      }
+
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const action = el.dataset.action;
+
+      if (action === 'toggle-expand-ch') {
+        const chId = Number(el.dataset.ch);
+        if (ui.expandedChapters.has(chId)) ui.expandedChapters.delete(chId);
+        else ui.expandedChapters.add(chId);
+        renderChecklist();
+      } else if (action === 'toggle-expand-rev') {
+        const revId = el.dataset.rev;
+        if (ui.expandedReviews.has(revId)) ui.expandedReviews.delete(revId);
+        else ui.expandedReviews.add(revId);
+        renderChecklist();
+      } else if (action === 'toggle-verse') {
+        const chId = Number(el.dataset.ch);
+        const v = Number(el.dataset.verse);
+        const cs = state.chapters[chId];
+        const set = new Set(cs.versesDone);
+        if (set.has(v)) set.delete(v);
+        else set.add(v);
+        cs.versesDone = Array.from(set).sort((a, b) => a - b);
+        const ch = CHAPTERS.find(c => c.id === chId);
+        if (cs.versesDone.length > 0 && cs.tier === 'not_started') cs.tier = 'active';
+        if (getChapterProgress(ch).isComplete && (cs.tier === 'active' || cs.tier === 'not_started')) {
+          cs.tier = 'fresh';
+          showToast(`John ${chId} complete! Moved to Fresh (10-Day).`);
+        }
+        saveState();
+        renderAll();
+      } else if (action === 'mark-upto') {
+        const chId = Number(el.dataset.ch);
+        const input = document.querySelector(`[data-mark-upto-input="${chId}"]`);
+        const ch = CHAPTERS.find(c => c.id === chId);
+        const target = Math.max(0, Math.min(ch.verses, parseInt(input.value, 10) || 0));
+        const list = [];
+        for (let v = 1; v <= target; v++) list.push(v);
+        state.chapters[chId].versesDone = list;
+        if (target > 0 && state.chapters[chId].tier === 'not_started') state.chapters[chId].tier = 'active';
+        if (getChapterProgress(ch).isComplete && state.chapters[chId].tier === 'active') {
+          state.chapters[chId].tier = 'fresh';
+        }
+        saveState();
+        renderAll();
+        showToast(`John ${chId} marked through verse ${target}.`);
+      } else if (action === 'set-fresh-day') {
+        const chId = Number(el.dataset.ch);
+        const day = Number(el.dataset.day);
+        state.chapters[chId].freshDays = state.chapters[chId].freshDays === day ? day - 1 : day;
+        saveState();
+        renderAll();
+      } else if (action === 'inc-fresh') {
+        const chId = Number(el.dataset.ch);
+        state.chapters[chId].freshDays = Math.min(10, state.chapters[chId].freshDays + 1);
+        state.chapters[chId].lastReviewed = new Date().toISOString();
+        state.chapters[chId].reviewCount++;
+        saveState();
+        renderAll();
+        showToast(`Logged Fresh day ${state.chapters[chId].freshDays}/10 for John ${chId}.`);
+      } else if (action === 'promote-fresh') {
+        const chId = Number(el.dataset.ch);
+        state.chapters[chId].tier = 'recent';
+        saveState();
+        renderAll();
+        showToast(`John ${chId} promoted to Recent (Weekly)!`);
+      } else if (action === 'set-demoted-day') {
+        const chId = Number(el.dataset.ch);
+        const day = Number(el.dataset.day);
+        state.chapters[chId].demotedDays = state.chapters[chId].demotedDays === day ? day - 1 : day;
+        saveState();
+        renderAll();
+      } else if (action === 'inc-demoted') {
+        const chId = Number(el.dataset.ch);
+        state.chapters[chId].demotedDays = Math.min(3, state.chapters[chId].demotedDays + 1);
+        state.chapters[chId].lastReviewed = new Date().toISOString();
+        state.chapters[chId].reviewCount++;
+        saveState();
+        renderAll();
+        showToast(`Logged clean reset day ${state.chapters[chId].demotedDays}/3 for John ${chId}.`);
+      } else if (action === 'restore-demoted') {
+        const chId = Number(el.dataset.ch);
+        state.chapters[chId].tier = state.chapters[chId].prevTier || 'recent';
+        state.chapters[chId].demotedDays = 0;
+        saveState();
+        renderAll();
+        showToast(`John ${chId} restored to ${TIERS[state.chapters[chId].tier].label}.`);
+      } else if (action === 'open-timer') {
+        openTimerModal(Number(el.dataset.ch));
+      } else if (action === 'mark-reviewed') {
+        const chId = Number(el.dataset.ch);
+        const cs = state.chapters[chId];
+        cs.lastReviewed = new Date().toISOString();
+        cs.reviewCount = (cs.reviewCount || 0) + 1;
+        if (cs.tier === 'fresh' && cs.freshDays < 10) cs.freshDays++;
+        if (cs.tier === 'demoted' && cs.demotedDays < 3) cs.demotedDays++;
+        saveState();
+        renderAll();
+        showToast(`John ${chId} marked reviewed today.`);
+      } else if (action === 'set-loop-pace') {
+        state.settings.loopPace = Number(el.dataset.pace);
+        saveState();
+        renderAll();
+      } else if (action === 'jump-to') {
+        const type = el.dataset.targetType;
+        const id = type === 'chapter' ? Number(el.dataset.targetId) : el.dataset.targetId;
+        ui.phaseFilter = 'all';
+        ui.statusFilter = 'all';
+        document.getElementById('statusFilter').value = 'all';
+        if (type === 'chapter') ui.expandedChapters.add(id);
+        else ui.expandedReviews.add(id);
+        switchTab('checklist');
+        setTimeout(() => {
+          const domId = type === 'chapter' ? `card-ch-${id}` : `card-${id}`;
+          const card = document.getElementById(domId);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('jump-highlight');
+            setTimeout(() => card.classList.remove('jump-highlight'), 1600);
+          }
+        }, 60);
+      }
+    });
+
+    document.querySelector('main').addEventListener('change', e => {
+      const el = e.target;
+      const action = el.dataset.action;
+      if (!action) return;
+
+      if (action === 'toggle-chapter') {
+        const chId = Number(el.dataset.ch);
+        const ch = CHAPTERS.find(c => c.id === chId);
+        const cs = state.chapters[chId];
+        if (el.checked) {
+          const all = [];
+          for (let v = 1; v <= ch.verses; v++) all.push(v);
+          cs.versesDone = all;
+          if (cs.tier === 'not_started' || cs.tier === 'active') {
+            cs.tier = 'fresh';
+            showToast(`John ${chId} completed! Moved to Fresh (10-Day).`);
+          }
+        } else {
+          cs.versesDone = [];
+        }
+        saveState();
+        renderAll();
+      } else if (action === 'toggle-split') {
+        const chId = Number(el.dataset.ch);
+        const splitIdx = Number(el.dataset.split);
+        const ch = CHAPTERS.find(c => c.id === chId);
+        const sp = ch.splits[splitIdx];
+        const cs = state.chapters[chId];
+        const set = new Set(cs.versesDone);
+        for (let v = sp.start; v <= sp.end; v++) {
+          if (el.checked) set.add(v);
+          else set.delete(v);
+        }
+        cs.versesDone = Array.from(set).sort((a, b) => a - b);
+        if (el.checked && cs.tier === 'not_started') cs.tier = 'active';
+        if (getChapterProgress(ch).isComplete && (cs.tier === 'active' || cs.tier === 'not_started')) {
+          cs.tier = 'fresh';
+          showToast(`John ${chId} completed! Moved to Fresh (10-Day).`);
+        }
+        saveState();
+        renderAll();
+      } else if (action === 'change-tier') {
+        const chId = Number(el.dataset.ch);
+        const newTier = el.value;
+        const cs = state.chapters[chId];
+        if (newTier === 'demoted' && cs.tier !== 'demoted') {
+          cs.prevTier = cs.tier === 'not_started' ? 'active' : cs.tier;
+          cs.demotedDays = 0;
+        }
+        cs.tier = newTier;
+        saveState();
+        renderAll();
+      } else if (action === 'toggle-rev-task') {
+        const revId = el.dataset.rev;
+        const tIdx = Number(el.dataset.task);
+        state.reviews[revId].tasksDone[tIdx] = el.checked;
+        saveState();
+        renderAll();
+      }
+    });
+
+    // Auto-save notes on input
+    document.querySelector('main').addEventListener('input', e => {
+      const el = e.target;
+      const action = el.dataset.action;
+      if (action === 'edit-ch-note') {
+        state.chapters[Number(el.dataset.ch)].notes = el.value;
+        saveState();
+      } else if (action === 'edit-rev-note') {
+        state.reviews[el.dataset.rev].notes = el.value;
+        saveState();
+      }
+    });
+
+    // Cue Tool Controls
+    document.getElementById('cueInput').addEventListener('input', () => {
+      ui.cueRevealedIndices.clear();
+      renderCueTool();
+    });
+    document.getElementById('loadSampleCueBtn').addEventListener('click', () => {
+      document.getElementById('cueInput').value = SAMPLE_JOHN_1;
+      ui.cueRevealedIndices.clear();
+      ui.cuePeekAll = false;
+      renderCueTool();
+    });
+    document.getElementById('clearCueBtn').addEventListener('click', () => {
+      document.getElementById('cueInput').value = '';
+      ui.cueRevealedIndices.clear();
+      renderCueTool();
+    });
+    document.querySelectorAll('.cue-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.cueMode = btn.dataset.cueMode;
+        ui.cuePeekAll = false;
+        ui.cueRevealedIndices.clear();
+        renderCueTool();
+      });
+    });
+    document.getElementById('peekOriginalBtn').addEventListener('click', () => {
+      ui.cuePeekAll = !ui.cuePeekAll;
+      renderCueTool();
+    });
+    document.getElementById('copyCueBtn').addEventListener('click', () => {
+      const plain = getPlainCueText();
+      if (!plain) {
+        showToast('Paste a passage first to copy cues.', 'amber');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = plain;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Cues copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy cues.', 'terracotta');
+      }
+      ta.remove();
+    });
+
+    // Timer Modal Controls
+    document.getElementById('closeTimerBtn').addEventListener('click', closeTimerModal);
+    document.getElementById('timerModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeTimerModal();
+    });
+    document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+      if (timerState.running) {
+        stopTimerInterval();
+      } else {
+        timerState.running = true;
+        timerState.intervalId = setInterval(() => {
+          timerState.elapsedSec++;
+          document.getElementById('timerDisplay').textContent = formatTimeSec(timerState.elapsedSec);
+        }, 1000);
+      }
+      updateTimerUI();
+    });
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      stopTimerInterval();
+      timerState.elapsedSec = 0;
+      timerState.stalls = 0;
+      updateTimerUI();
+    });
+    document.getElementById('stallPlusBtn').addEventListener('click', () => {
+      timerState.stalls++;
+      updateTimerUI();
+    });
+    document.getElementById('stallMinusBtn').addEventListener('click', () => {
+      if (timerState.stalls > 0) timerState.stalls--;
+      updateTimerUI();
+    });
+    document.getElementById('toggleTimerNotesBtn').addEventListener('click', () => {
+      timerState.notesOpen = !timerState.notesOpen;
+      document.getElementById('timerNotesDrawer').classList.toggle('hidden', !timerState.notesOpen);
+      document.getElementById('timerNotesChevron').classList.toggle('rotate-180', timerState.notesOpen);
+    });
+    document.getElementById('timerSaveBtn').addEventListener('click', () => saveTimerRun(false));
+    document.getElementById('timerSaveDemoteBtn').addEventListener('click', () => saveTimerRun(true));
+
+    // Settings Modal Controls
+    const settingsModal = document.getElementById('settingsModal');
+    function openSettings() {
+      document.getElementById('settingTranslation').value = state.settings.translation;
+      document.getElementById('settingExcludeFootnotes').checked = state.settings.excludeFootnotes;
+      document.getElementById('settingStartDate').value = state.settings.startDate || '';
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    }
+    function closeSettings() {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    }
+    document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    document.getElementById('doneSettingsBtn').addEventListener('click', closeSettings);
+    settingsModal.addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeSettings();
+    });
+
+    document.getElementById('settingTranslation').addEventListener('change', e => {
+      state.settings.translation = e.target.value;
+      saveState();
+      renderDashboard();
+    });
+    document.getElementById('settingExcludeFootnotes').addEventListener('change', e => {
+      state.settings.excludeFootnotes = e.target.checked;
+      saveState();
+      renderAll();
+      showToast(e.target.checked ? 'Footnoted verses excluded (866 total).' : 'All 879 verses included.');
+    });
+    document.getElementById('settingStartDate').addEventListener('change', e => {
+      state.settings.startDate = e.target.value;
+      saveState();
+      renderAll();
+    });
+    document.getElementById('clearStartDateBtn').addEventListener('click', () => {
+      state.settings.startDate = '';
+      document.getElementById('settingStartDate').value = '';
+      saveState();
+      renderAll();
+    });
+
+    // Export / Import JSON
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `john-memorization-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported as JSON.');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.chapters) {
+            throw new Error('Invalid backup format');
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          state = loadState();
+          renderAll();
+          closeSettings();
+          showToast('Progress imported successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'terracotta');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Reset Confirmation Modal
+    const resetModal = document.getElementById('resetConfirmModal');
+    document.getElementById('openResetConfirmBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = createDefaultState();
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      closeSettings();
+      renderAll();
+      showToast('All progress has been reset.', 'amber');
+    });
+
+    // Escape key closes modals
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeSettings();
+        closeTimerModal();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+    });
+
+    /*************************************************************************
+     * 12. INITIALIZE APP
+     *************************************************************************/
+    renderDashboard();
+    switchTab('checklist');
+  </script>
+</body>
+</html>
